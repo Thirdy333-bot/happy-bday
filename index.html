@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday, My Love 🎂💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      text-align: center;
+    }
+    h1 {
+      font-size: 3em;
+      color: white;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    }
+    p {
+      font-size: 1.3em;
+      color: white;
+    }
+    .btn {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      background: #ff6f91;
+      color: white;
+      font-size: 1em;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #ff477e;
+      transform: scale(1.05);
+    }
+    /* floating hearts */
+    .heart {
+      position: absolute;
+      color: #ff477e;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+    }
+    @keyframes floatUp {
+      0% {transform: translateY(0); opacity: 1;}
+      100% {transform: translateY(-800px); opacity: 0;}
+    }
+    /* slideshow */
+    .slideshow {
+      margin-top: 20px;
+      width: 300px;
+      height: 300px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0px 5px 20px rgba(0,0,0,0.3);
+    }
+    .slideshow img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .slideshow img.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 Happy Birthday, My Babyy 💖</h1>
+  <p>I loveeeee youuuu soo muchh! 🥰</p>
+
+  <!-- Slideshow -->
+  <div class="slideshow">
+    <img src="img1 (1).jpg" class="active" alt="Memory 1">
+    <img src="img1 (2).jpg" alt="Memory 2">
+    <img src="img1 (4).jpg" alt="Memory 3">
+  </div>
+
+  <button class="btn" onclick="showMessage()">Click Me 💌</button>
+
+  <!-- Birthday Song -->
+  <audio id="song" src="song.mp3" autoplay loop></audio>
+
+  <script>
+    function showMessage() {
+      alert("Happy Birthday, my babyy! 💕\nHi my babyy i lovee you so much, i hope you enjoy your special day kahit na wala muna ako diyan sa tabi.. I promise to make it up to you when we see each other again. Stay safe and take care always. 🎂🎉💖");
+    }
+
+    // floating hearts
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      heart.innerHTML = "❤";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+    setInterval(createHeart, 300);
+
+    // slideshow
+    let slideIndex = 0;
+    const slides = document.querySelectorAll(".slideshow img");
+    function showSlides() {
+      slides.forEach((img, i) => {
+        img.classList.remove("active");
+      });
+      slideIndex = (slideIndex + 1) % slides.length;
+      slides[slideIndex].classList.add("active");
+    }
+    setInterval(showSlides, 3000);
+  </script>
+</body>
+</html>
